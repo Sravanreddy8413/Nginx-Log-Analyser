@@ -1,44 +1,122 @@
 https://roadmap.sh/projects/nginx-log-analyser
 
-#!/bin/bash
+# 🔎 Nginx Log Analyser
 
-if [ $# -ne 1 ]; then
-    echo "Usage: $0 <nginx-access-log-file>"
-    exit 1
-fi
+A beginner-friendly **Linux Bash/Shell Scripting project** that analyzes Nginx access logs from the command line.
 
-LOG_FILE=$1
+The project demonstrates how common Linux commands such as `awk`, `sort`, `uniq`, `grep`, `sed`, and `head` can be combined to extract useful information from web server logs.
 
-if [ ! -f "$LOG_FILE" ]; then
-    echo "Error: File '$LOG_FILE' does not exist."
-    exit 1
-fi
+---
 
-echo "====================================="
-echo "     Nginx Log Analyzer"
-echo "====================================="
+## 📌 Project Overview
 
-echo
-echo "Top 5 IP Addresses:"
-awk '{print $1}' "$LOG_FILE" \
-| sort | uniq -c | sort -rn | head -5 \
-| awk '{print $2 " - " $1 " requests"}'
+Nginx access logs contain valuable information about incoming HTTP requests.
 
-echo
-echo "Top 5 Requested Paths:"
-awk -F'"' '{print $2}' "$LOG_FILE" \
-| awk '{print $2}' \
-| sort | uniq -c | sort -rn | head -5 \
-| awk '{print $2 " - " $1 " requests"}'
+By analyzing these logs, DevOps engineers can identify:
 
-echo
-echo "Top 5 Response Status Codes:"
-awk -F'"' '{print $3}' "$LOG_FILE" \
-| awk '{print $1}' \
-| sort | uniq -c | sort -rn | head -5 \
-| awk '{print $2 " - " $1 " requests"}'
+* Which IP addresses generate the most requests
+* Which URLs are requested most frequently
+* Which HTTP status codes occur most often
+* Which user agents access the application
 
-echo
-echo "Top 5 User Agents:"
-awk -F'"' '{print $6}' "$LOG_FILE" \
-| sort | uniq -c | sort -rn | head -5
+This project creates a simple command-line tool to automate these tasks.
+
+---
+
+# 🎯 Project Goal
+
+Create a shell script that reads an Nginx access log file and displays:
+
+1. Top 5 IP addresses with the most requests
+2. Top 5 most requested paths
+3. Top 5 HTTP response status codes
+4. Top 5 user agents
+
+---
+
+# 🚀 Features
+
+* ✅ Command-line log analysis
+* ✅ Top 5 IP addresses
+* ✅ Top 5 requested paths
+* ✅ Top 5 HTTP status codes
+* ✅ Top 5 user agents
+* ✅ Uses standard Linux commands
+* ✅ No external programming language required
+* ✅ Simple and portable Bash script
+* ✅ Easy to extend for production monitoring
+
+---
+
+# 🏗️ Project Structure
+
+```text
+nginx-log-analyser/
+│
+├── nginx-log-analyser.sh
+├── nginx-access.log
+└── README.md
+```
+
+---
+
+# 🛠️ Technologies Used
+
+| Technology / Command | Purpose                |
+| -------------------- | ---------------------- |
+| Linux                | Operating system       |
+| Bash                 | Shell scripting        |
+| Nginx                | Web server             |
+| `awk`                | Extract log fields     |
+| `sort`               | Sort results           |
+| `uniq`               | Count duplicate values |
+| `head`               | Display top results    |
+| `grep`               | Search/filter logs     |
+| `sed`                | Text processing        |
+
+---
+
+# 📋 Requirements
+
+You need:
+
+* Linux
+* Bash
+* Nginx log file
+* Standard Linux utilities
+
+Check Bash:
+
+```bash
+bash --version
+```
+
+Check `awk`:
+
+```bash
+awk --version
+```
+
+Check `sort`:
+
+```bash
+sort --version
+```
+
+---
+
+# 📥 Download Sample Log
+
+The project uses a sample Nginx access log.
+
+Download it with:
+
+```bash
+wget https://gist.githubusercontent.com/nilbuild/e66c3b9ea89a1a030d3b739eeeef22d0/raw/77fb3ac837a73c4f0206e78a236d885590b7ae35/nginx-access.log
+```
+
+Verify:
+
+```bash
+ls -lh ngin
+```
